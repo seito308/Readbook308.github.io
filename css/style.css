@@ -1,0 +1,141 @@
+body {
+    margin: 0;
+    background-color: #2c3e50;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden; /* กัน Scroll หลักของ Browser */
+}
+
+
+.controls {
+    margin: 15px;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 100;
+    
+    /* เพิ่ม Transition ให้สมูทเวลาซ่อน/แสดง */
+    transition: transform 0.4s ease, opacity 0.4s ease; 
+}
+
+.controls.hidden {
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none; /* ป้องกันการคลิกโดนตอนซ่อน */
+    position: absolute; /* เพื่อไม่ให้กินพื้นที่ด้านบนเวลาซ่อนหนังสือจะได้เลื่อนขึ้นไปได้ */
+}
+
+.toggle-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px; /* ให้อยู่มุมขวาบน */
+    padding: 8px 15px;
+    background-color: #e74c3c; /* สีแดง */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 101; /* ต้องสูงกว่า controls */
+    font-family: sans-serif;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: background 0.3s, transform 0.2s;
+}
+
+.toggle-btn:hover {
+    background-color: #c0392b;
+    transform: scale(1.05);
+}
+
+/* --- สไตล์สำหรับปุ่มเปิด/ปิดเสียง --- */
+#toggle-sound-btn {
+    background-color: #1261f3; /* สีส้ม */
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: sans-serif;
+    font-size: 13px;
+}
+
+#toggle-sound-btn:hover {
+    background-color: #1034d6;
+}
+
+#zoom-viewport {
+    width: 100vw;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    touch-action: none; /* สำหรับมือถือ */
+}
+
+#book-container {
+    width: 1200px; /* ขนาดหน้าคู่ */
+    height: 800px;
+    will-change: transform;
+    visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s ease-out; /* ช่วยให้การ Zoom ดูสมูทขึ้น */
+}
+
+.page {
+    background-color: white;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    image-rendering: optimizeSpeed; /* หรือ high-quality ถ้าต้องการความคมชัด */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* เพิ่มใน style.css */
+.loading-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background: #f0f0f0;
+    color: #888;
+    font-size: 14px;
+}
+
+/* เพิ่มใน style.css */
+#page-number-input {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 3px;
+    font-size: 14px;
+}
+
+#go-to-page {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#go-to-page:hover {
+    background-color: #2980b9;
+}
+
+.page-navigation {
+    color: #2c3e50;
+    font-weight: bold;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Flipbook - Zoom & Pan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+   <div class="controls" id="controls-panel">
+    <input type="file" id="pdf-input" accept="application/pdf">
+    
+    <span class="page-navigation" style="margin-left: 20px;">
+        หน้า: <input type="number" id="page-number-input" min="1" value="1" style="width: 50px; text-align: center;"> 
+        <span id="total-pages">0</span>
+        <button id="go-to-page">ไป</button>
+        <button id="toggle-sound-btn" style="margin-left: 15px;">🔊 เปิดเสียง</button>
+    </span>
+    <span id="page-info" style="margin-left: 15px;">เลือกไฟล์ PDF เพื่อเริ่มสร้างหนังสือ</span>
+</div>
+
+<button id="toggle-controls-btn" class="toggle-btn">ซ่อนเมนู</button>
+
+
+    <div class="container">
+        <div id="zoom-viewport">
+            <div id="book-container">
+                <div class="flip-book" id="myFlipBook"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
